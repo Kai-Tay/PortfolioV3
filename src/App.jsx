@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home/Home";
@@ -13,13 +12,6 @@ import MarqueeBanner from "./components/MarqueeBanner";
 import "./App.css";
 
 function App() {
-  useEffect(() => {
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", "transparent");
-    }
-  }, []);
-
   return (
     <>
       <Router>

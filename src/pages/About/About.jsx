@@ -48,7 +48,6 @@ function About() {
           gsap.to(card, {
             y: -4,
             scale: 1.01,
-            boxShadow: "10px 10px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,
@@ -59,7 +58,6 @@ function About() {
           gsap.to(card, {
             y: 0,
             scale: 1,
-            boxShadow: "7px 7px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,

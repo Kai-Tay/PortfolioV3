@@ -9,7 +9,6 @@
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
-    background: #b9e6f8;
 }
 
 .home-container {
@@ -27,138 +26,37 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    text-align: left;
     position: relative;
     z-index: 11;
 }
 
-.home-section h1 {
-    margin: 0;
-    padding: 0;
-    line-height: 1;
-    max-width: 100%;
-    word-wrap: break-word;
-}
-
 .home-title {
-    color: #333;
-    margin-bottom: 0.75rem;
+    margin: 0;
+    color: var(--page-text);
+    font-family: "RocketRaccoon", sans-serif;
+    font-size: clamp(2.25rem, 7.5vw, 7rem);
+    letter-spacing: normal;
+    line-height: 1;
 }
 
 .home-subtitle {
+    margin: 0.65rem 0 0;
+    color: var(--page-muted);
     font-family: "Google Sans", sans-serif;
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    color: #2f2f2f;
-    margin: 0;
-    letter-spacing: 0.03em;
     line-height: 1.5;
-}
-
-.home-role-line,
-.home-typing-text,
-.photography-highlight-link {
-    font-family: "Google Sans", sans-serif;
-}
-
-.home-intro {
-    margin: 0 0 0.55rem;
-    color: #2f2f2f;
-    font-family: "Google Sans", sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.5;
-}
-
-.home-role-line {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.5;
-}
-
-.photography-highlight-link {
-    color: inherit;
-    text-decoration: none;
-    position: relative;
-    transition: color 0.3s ease;
-    font-weight: 850;
-    display: inline-block;
-}
-
-.photography-highlight-link::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    bottom: -2px;
-    left: 0;
-    background-color: currentColor;
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
-}
-
-.photography-highlight-link:hover {
-    color: #000;
-}
-
-.photography-highlight-link:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
-
-.skill-highlight {
-    font-weight: 850;
-    color: #111;
-    display: inline-block;
-    transition: color 0.3s ease;
-}
-
-.typing-cursor {
-    width: 5px;
-    height: 1em;
-    background-color: #2f2f2f;
-    margin-left: 2px;
-    display: inline-block;
-    vertical-align: -2px;
-    animation: cursor-blink 1s step-end infinite;
-}
-
-.home-cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 2rem;
 }
 
 .home-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.7rem 1rem;
-    border: 2px solid #2f2f2f;
-    border-radius: 10px;
-    background: #fffFFF;
-    box-shadow: 4px 4px 0 #2f2f2f;
-    color: #2f2f2f;
-    font-family: "Google Sans", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
-        box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    margin-top: 1.125rem;
+    transition: background-color 0.2s ease, translate 0.2s ease, scale 0.2s ease;
 }
 
-.home-cta:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 #2f2f2f;
-}
-
-.home-cta:active {
-    transform: translate(4px, 4px) scale(0.98);
-    box-shadow: 0 0 0 #2f2f2f;
+.home-cta:hover,
+.home-cta:focus-visible {
+    translate: 0 -2px;
+    scale: 1.03;
 }
 
 .lanyard {
@@ -171,49 +69,42 @@
     pointer-events: none;
 }
 
-@keyframes cursor-blink {
-    from,
-    to {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0;
-    }
-}
-
 @media (max-width: 820px) {
     .home-section {
-        padding: 7rem 1.25rem 3rem;
+        /* Leave room below the viewport-sized lanyard, even on short phones. */
+        padding: calc(74vh + 1rem) 1.25rem clamp(1.5rem, 8vh, 5rem);
     }
 
     .home-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2rem;
+        display: block;
     }
 
     .home-info {
         align-items: center;
         text-align: center;
-        position: absolute;
-        bottom: 10%;
+    }
+}
+
+@media (768px <= width <= 820px) {
+    .home-section {
+        padding-top: calc(82vh + 1rem);
+    }
+}
+
+@media (max-width: 767px) and (max-height: 540px) {
+    .home-section {
+        padding-top: calc(74vh + 0.6rem);
     }
 
     .home-title {
-        text-align: center;
+        font-size: 2rem;
     }
 
     .home-subtitle {
-        text-align: center;
-        max-width: 500px;
+        margin-top: 0.4rem;
     }
 
-    .home-cta-group {
-        justify-content: center;
-    }
-
-    .desktop-only-subtitle {
-        display: none;
+    .home-cta {
+        margin-top: 0.6rem;
     }
 }

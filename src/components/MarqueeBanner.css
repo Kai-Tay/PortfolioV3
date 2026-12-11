@@ -3,8 +3,8 @@
     gap: 0.1rem;
     overflow: hidden;
     padding: 0.65rem 0;
-    background: #2f2f2f;
-    color: #fffdf6;
+    background-color: var(--warm-white);
+    color: var(--charcoal);
 }
 
 .marquee-banner-row {

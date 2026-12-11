@@ -1,8 +1,7 @@
 .about-section {
     width: 100%;
-    padding: 6rem 1.25rem 3rem;
+    padding: var(--content-section-padding);
     box-sizing: border-box;
-    background: #fffdf6;
 }
 
 .about-container {
@@ -18,10 +17,9 @@
 }
 
 .about-card {
-    border: 2px solid #2f2f2f;
+    border: 2px solid var(--card-shadow);
     border-radius: 22px;
     background: #fffce1;
-    box-shadow: 7px 7px 0 #2f2f2f;
     padding: 2.25rem 2.5rem;
     color: #000000;
     box-sizing: border-box;

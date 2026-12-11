@@ -101,7 +101,6 @@ function Contact() {
           gsap.to(el, {
             y: -2,
             scale: 1.03,
-            backgroundColor: "rgba(255, 253, 246, 0.14)",
             duration: 0.2,
             ease: "power3.out",
             overwrite: true,
@@ -112,7 +111,6 @@ function Contact() {
           gsap.to(el, {
             y: 0,
             scale: 1,
-            backgroundColor: "rgba(255, 253, 246, 0)",
             duration: 0.2,
             ease: "power3.out",
             overwrite: true,
@@ -158,13 +156,13 @@ function Contact() {
                 {SOCIAL_LINKS.map((link) => (
                   <li key={link.label} className="contact-social-item">
                     <a
-                      className="contact-social-link"
+                      className="contact-social-link pill-link"
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
                     >
                       <SocialIcon label={link.label} />
-                      <span className="contact-social-label">{link.label}</span>
+                      <span>{link.label}</span>
                     </a>
                   </li>
                 ))}

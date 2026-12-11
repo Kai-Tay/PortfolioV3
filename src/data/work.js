@@ -1,30 +1,40 @@
+import infineonLogo from "../assets/infineon-logo.svg";
 import questLogo from "../assets/quest-logo.svg";
 import synapxeLogo from "../assets/synapxe-logo.png";
 // import osirisLogo from '../assets/osiris-logo.svg'
 
 export const WORK_EXPERIENCE = [
   {
+    id: 4,
+    role: "Site Reliability Engineering Intern",
+    company: "Infineon Technologies",
+    logo: infineonLogo,
+    duration: "Present",
+    description:
+      "My focus is AIOps. I’m learning how teams monitor and maintain infrastructure and exploring where software engineering and AI can help keep systems reliable.",
+  },
+  {
     id: 1,
     role: "Cloud Engineer Intern",
     company: "Synapxe",
     logo: synapxeLogo,
-    duration: "June 2026 - Present",
+    duration: "Jun 2026 - Dec 2026",
     description:
-      "At Synapxe, I build secure, clinically focused enhancements for the HealthierSG Patient Care System, spanning Angular and Java Spring Boot development, clinical decision support, and responsible AI tooling for general practitioners.",
+      "At Synapxe, I work on the HealthierSG Patient Care System, from Angular and Spring Boot updates to Corppass authentication and a LangGraph clinical assistant.",
     highlights: [
-      "Translated HealthierSG business and functional requirements into Angular frontend and Java Spring Boot backend enhancements.",
-      "Enhanced the Chart.js Graph UI with comparator values to improve the clarity of clinical data visualisations.",
-      "Building a read-only LangGraph chatbot with approved-source tools and neutral, cited responses for general practitioners.",
-      "Developing Presidio and NLI-based guardrails to detect PII and prohibited clinical decision-making requests before patient context reaches the LLM.",
+      "Translated HealthierSG requirements into Angular and Java Spring Boot changes and clarified the scope of API integrations with the team.",
+      "Upgraded Corppass authentication to FAPI 2.0 with OIDC discovery and pushed authorization requests (PAR). Separated HTTP routes from authentication logic and added explicit cleanup for OAuth client connections.",
+      "Developing a LangGraph clinical assistant with controlled access to patient-record tools and retrieval of clinical protocols. Using Floci to prototype cloud integrations locally.",
+      "Implementing personal information detection, clinical scope classification, human approval and checks that ground responses in source material.",
     ],
     tags: [
       "Angular",
       "Java",
       "Spring Boot",
-      "Chart.js",
+      "FAPI 2.0",
+      "OIDC",
       "LangGraph",
-      "Presidio",
-      "NLI",
+      "Floci",
     ],
   },
   {
@@ -60,8 +70,6 @@ export const WORK_EXPERIENCE = [
       "At Osiris, I helped modernize enterprise web applications by migrating legacy systems and building new features with a modern TypeScript-based stack. I worked closely with engineers and stakeholders to deliver scalable client-facing solutions.",
     highlights: [
       "Migrated a legacy PHP platform to Next.js and TypeScript.",
-      "Built full-stack features with React, Prisma, and PostgreSQL.",
-      "Delivered features in an Agile development environment.",
     ],
     tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "tRPC"],
   },

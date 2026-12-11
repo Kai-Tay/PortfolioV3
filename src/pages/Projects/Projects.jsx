@@ -1,5 +1,5 @@
 import "./Projects.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS } from "../../data/projects";
@@ -50,6 +50,50 @@ function renderProjectMedia(media, projectTitle) {
 
 function Projects() {
   const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const [scrollEdges, setScrollEdges] = useState({ start: true, end: true });
+
+  useEffect(() => {
+    const track = trackRef.current;
+
+    const updateScrollEdges = () => {
+      const start = track.scrollLeft <= 1;
+      const end = track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
+
+      setScrollEdges((current) =>
+        current.start === start && current.end === end ? current : { start, end },
+      );
+    };
+
+    const observer = new ResizeObserver(updateScrollEdges);
+    observer.observe(track);
+    track.addEventListener("scroll", updateScrollEdges, { passive: true });
+    updateScrollEdges();
+
+    return () => {
+      observer.disconnect();
+      track.removeEventListener("scroll", updateScrollEdges);
+    };
+  }, []);
+
+  const scrollProjects = (direction) => {
+    const track = trackRef.current;
+    const firstCard = track.firstElementChild;
+    if (!firstCard) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const positions = Array.from(track.children, (card) =>
+      Math.min(card.offsetLeft - firstCard.offsetLeft, maxScroll),
+    );
+    const target = direction === "next"
+      ? positions.find((position) => position > track.scrollLeft + 1)
+      : positions.findLast((position) => position < track.scrollLeft - 1);
+
+    if (target === undefined) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: target, behavior: reduceMotion ? "instant" : "smooth" });
+  };
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -86,7 +130,6 @@ function Projects() {
           gsap.to(el, {
             y: -4,
             scale: 1.01,
-            boxShadow: "9px 9px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,
@@ -97,7 +140,6 @@ function Projects() {
           gsap.to(el, {
             y: 0,
             scale: 1,
-            boxShadow: "6px 6px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,
@@ -194,11 +236,48 @@ function Projects() {
   return (
     <section id="projects" ref={sectionRef} className="projects-section">
       <div className="projects-container">
-        <p className="section-title projects-title">My Projects</p>
-        <h2 className="section-subheader projects-subheader">
-          Side quests that escaped the lab notebook.
-        </h2>
-        <div className="projects-content">
+        <div className="projects-heading">
+          <div>
+            <p className="section-title projects-title">My Projects</p>
+            <h2 className="section-subheader projects-subheader">
+              Side quests that escaped the lab notebook.
+            </h2>
+          </div>
+          <div className="projects-controls">
+            <button
+              type="button"
+              className="projects-arrow"
+              aria-label="Previous projects"
+              aria-controls="projects-track"
+              aria-disabled={scrollEdges.start}
+              onClick={() => scrollProjects("previous")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 12H5m7-7-7 7 7 7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="projects-arrow"
+              aria-label="Next projects"
+              aria-controls="projects-track"
+              aria-disabled={scrollEdges.end}
+              onClick={() => scrollProjects("next")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div
+          id="projects-track"
+          className="projects-content"
+          ref={trackRef}
+          role="region"
+          aria-label="Project cards"
+          tabIndex={0}
+        >
           {PROJECTS.map((project, projectIndex) => (
             <div key={project.id} className="project-card-wrapper">
               <div className="project-card">

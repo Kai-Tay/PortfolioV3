@@ -1,8 +1,7 @@
 .work-section {
     width: 100%;
-    padding: 6rem 1.25rem 3rem;
+    padding: var(--content-section-padding);
     box-sizing: border-box;
-    background: #b9e6f8;
 }
 
 .work-container {
@@ -19,10 +18,9 @@
 }
 
 .work-card {
-    border: 2px solid #2f2f2f;
+    border: 2px solid var(--card-shadow);
     border-radius: 18px;
     background: #d8c8ff;
-    box-shadow: 6px 6px 0 #2f2f2f;
     padding: 3rem 2.5rem;
     min-height: 240px;
     display: flex;
@@ -36,12 +34,22 @@
     overflow: hidden;
 }
 
-.work-card-wrapper:nth-child(2) .work-card {
+.work-card-wrapper:nth-last-child(2) .work-card {
     background: #ffe17d;
 }
 
-.work-card-wrapper:nth-child(3) .work-card {
+.work-card-wrapper:last-child .work-card {
     background: #b8e5c4;
+}
+
+.work-card--summary {
+    background: var(--warm-white);
+    min-height: unset;
+    padding-block: 1.5rem;
+}
+
+.work-card:has(.work-logo[alt="Infineon Technologies Logo"]) {
+    background: #d7e7fa;
 }
 
 .work-details {

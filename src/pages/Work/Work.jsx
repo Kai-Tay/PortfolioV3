@@ -50,7 +50,6 @@ function Work() {
           gsap.to(el, {
             y: -4,
             scale: 1.01,
-            boxShadow: "9px 9px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,
@@ -61,7 +60,6 @@ function Work() {
           gsap.to(el, {
             y: 0,
             scale: 1,
-            boxShadow: "6px 6px 0 #2f2f2f",
             duration: 0.25,
             ease: "power3.out",
             overwrite: true,
@@ -93,41 +91,55 @@ function Work() {
           Places that paid me to do actual work.
         </h2>
         <div className="work-content">
-          {WORK_EXPERIENCE.map((job) => (
-            <div key={job.id} className="work-card-wrapper">
-              <div className="work-card">
-                <div className="work-details">
-                  {job.logo && (
-                    <img
-                      src={job.logo}
-                      alt={`${job.company} Logo`}
-                      className="work-logo"
-                    />
+          {WORK_EXPERIENCE.map((job) => {
+            const hasHighlights = Boolean(job.highlights?.length);
+            const hasTags = Boolean(job.tags?.length);
+            const hasDetails = Boolean(job.description) || hasHighlights || hasTags;
+
+            return (
+              <div key={job.id} className="work-card-wrapper">
+                <div className={hasDetails ? "work-card" : "work-card work-card--summary"}>
+                  <div className="work-details">
+                    {job.logo && (
+                      <img
+                        src={job.logo}
+                        alt={`${job.company} Logo`}
+                        className="work-logo"
+                      />
+                    )}
+                    <div className="work-info-meta">
+                      <h3 className="work-role">{job.role ?? job.company}</h3>
+                      {job.role && <h4 className="work-company">{job.company}</h4>}
+                      <p className="work-duration">{job.duration}</p>
+                    </div>
+                  </div>
+                  {hasDetails && (
+                    <div className="work-meta">
+                      {job.description && (
+                        <p className="work-description">{job.description}</p>
+                      )}
+                      {hasHighlights && (
+                        <ul className="work-highlights">
+                          {job.highlights.map((bullet, index) => (
+                            <li key={index}>{bullet}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {hasTags && (
+                        <div className="work-tags">
+                          {job.tags.map((tag) => (
+                            <span key={tag} className="work-tag">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   )}
-                  <div className="work-info-meta">
-                    <h3 className="work-role">{job.role}</h3>
-                    <h4 className="work-company">{job.company}</h4>
-                    <p className="work-duration">{job.duration}</p>
-                  </div>
-                </div>
-                <div className="work-meta">
-                  <p className="work-description">{job.description}</p>
-                  <ul className="work-highlights">
-                    {job.highlights.map((bullet, index) => (
-                      <li key={index}>{bullet}</li>
-                    ))}
-                  </ul>
-                  <div className="work-tags">
-                    {job.tags.map((tag) => (
-                      <span key={tag} className="work-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

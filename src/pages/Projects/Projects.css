@@ -1,40 +1,99 @@
 .projects-section {
     width: 100%;
-    padding: 6rem 1.25rem 3rem;
+    padding: var(--content-section-padding);
     box-sizing: border-box;
-    background: #fffdf6;
 }
 
 .projects-container {
-    max-width: 1400px;
+    max-width: 1120px;
     margin: 0 auto;
 }
 
-.projects-content {
+.projects-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.projects-subheader {
+    margin-bottom: 0;
+}
+
+.projects-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.projects-arrow {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--page-outline);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--page-text);
+    transition: background-color 0.2s ease;
+}
+
+.projects-arrow[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.projects-arrow[aria-disabled="false"]:hover {
+    background-color: var(--page-hover);
+}
+
+.projects-arrow svg {
+    width: 18px;
+    height: 18px;
+}
+
+.projects-content {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
     gap: 1.5rem;
-    margin-top: 1rem;
+    margin-inline: -0.375rem;
+    padding: 0.5rem 0.375rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.375rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--page-outline) transparent;
     color: #000000;
+}
+
+.projects-content:focus-visible {
+    outline: 2px solid var(--page-text);
+    outline-offset: 3px;
 }
 
 .project-card-wrapper {
     width: 100%;
     opacity: 1 !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
 }
 
 .project-card {
     opacity: 1 !important;
     visibility: visible !important;
-    border: 2px solid #2f2f2f;
+    border: 2px solid var(--card-shadow);
     border-radius: 22px;
     background: #ffc89b;
-    box-shadow: 6px 6px 0 #2f2f2f;
-    padding: 0;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
     box-sizing: border-box;
     width: 100%;
     height: 100%;
@@ -51,22 +110,15 @@
     background: #b8e5c4;
 }
 
-.project-details {
-    flex: 2;
-    margin-bottom: 0;
-}
-
 .project-card-content {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
-    padding: 2rem 2.5rem 2.5rem;
+    gap: 1.25rem;
+    min-width: 0;
 }
 
 .project-title {
-    font-size: 1.35rem;
+    font-size: clamp(1.4rem, 2.6vw, 2.15rem);
     font-weight: 800;
     color: #111;
     margin: 0 0 0.6rem 0;
@@ -84,9 +136,8 @@
 .project-media-placeholder {
     display: block;
     width: 100%;
-    height: 230px;
-    margin: 1.2rem 1.2rem 0;
-    width: calc(100% - 2.4rem);
+    aspect-ratio: 16 / 10;
+    box-sizing: border-box;
     border: 2px solid #2f2f2f;
     border-radius: 12px;
     overflow: hidden;
@@ -110,7 +161,7 @@
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.08);
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .project-description {
@@ -126,7 +177,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
-    margin-top: auto;
 }
 
 .project-tags {
@@ -149,12 +199,15 @@
 
 .project-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
-    width: 100%;
+}
+
+.project-links:empty {
+    display: none;
 }
 
 .project-link {
-    flex: 1;
     display: inline-block;
     padding: 0.65rem 0.9rem;
     border-radius: 12px;
@@ -182,26 +235,18 @@
 
 @media (max-width: 820px) {
     .projects-content {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
     }
 
     .project-card {
-        min-height: unset;
-    }
-
-    .project-card-content {
-        gap: 1.5rem;
-        padding: 1.5rem;
-    }
-
-    .project-media-frame,
-    .project-media-placeholder {
-        height: 170px;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
     }
 }
 
 @media (max-width: 560px) {
-    .projects-content {
-        grid-template-columns: 1fr;
+    .projects-heading {
+        flex-direction: column;
+        gap: 1rem;
     }
 }
