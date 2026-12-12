@@ -8,19 +8,17 @@ export const WORK_EXPERIENCE = [
     id: 4,
     role: "Site Reliability Engineering Intern",
     company: "Infineon Technologies",
+    summary: "Exploring how AI can help teams monitor infrastructure and keep systems reliable.",
     logo: infineonLogo,
     duration: "Present",
-    description:
-      "My focus is AIOps. I’m learning how teams monitor and maintain infrastructure and exploring where software engineering and AI can help keep systems reliable.",
   },
   {
     id: 1,
     role: "Cloud Engineer Intern",
     company: "Synapxe",
+    summary: "Upgraded Corppass authentication and worked on a clinical AI assistant for HealthierSG.",
     logo: synapxeLogo,
     duration: "Jun 2026 - Dec 2026",
-    description:
-      "At Synapxe, I work on the HealthierSG Patient Care System, from Angular and Spring Boot updates to Corppass authentication and a LangGraph clinical assistant.",
     highlights: [
       "Translated HealthierSG requirements into Angular and Java Spring Boot changes and clarified the scope of API integrations with the team.",
       "Upgraded Corppass authentication to FAPI 2.0 with OIDC discovery and pushed authorization requests (PAR). Separated HTTP routes from authentication logic and added explicit cleanup for OAuth client connections.",
@@ -40,11 +38,10 @@ export const WORK_EXPERIENCE = [
   {
     id: 2,
     role: "Machine Learning Intern",
-    company: "Quest Hyphen",
+    company: "Quest (Hire a Hero)",
+    summary: "Built task moderation tools and a pricing engine, and deployed an internal GPT assistant.",
     logo: questLogo,
     duration: "Mar 2025 - Aug 2025",
-    description:
-      "At Quest Hyphen, I developed machine learning and generative AI solutions that enhanced platform intelligence, safety, and operational efficiency. My work ranged from NLP-powered classification systems to deploying internal AI tools used across the company.",
     highlights: [
       "Built AI-powered task classification and moderation systems.",
       "Developed a RAG-based pricing intelligence engine.",
@@ -64,13 +61,9 @@ export const WORK_EXPERIENCE = [
     id: 3,
     role: "Full-Stack Developer Intern",
     company: "Osiris",
+    summary: "Migrated a legacy PHP platform to Next.js and TypeScript.",
     // logo: osirisLogo,
     duration: "Dec 2024 - Feb 2025",
-    description:
-      "At Osiris, I helped modernize enterprise web applications by migrating legacy systems and building new features with a modern TypeScript-based stack. I worked closely with engineers and stakeholders to deliver scalable client-facing solutions.",
-    highlights: [
-      "Migrated a legacy PHP platform to Next.js and TypeScript.",
-    ],
     tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "tRPC"],
   },
 ];

@@ -1,157 +1,230 @@
-.work-section {
-    width: 100%;
-    padding: var(--content-section-padding);
-    box-sizing: border-box;
-}
-
-.work-container {
-    max-width: 1120px;
-    margin: 0 auto;
-}
-
-.work-content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    color: #000000;
-}
-
-.work-card {
-    border: 2px solid var(--card-shadow);
-    border-radius: 18px;
-    background: #d8c8ff;
-    padding: 3rem 2.5rem;
-    min-height: 240px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 3rem;
-    box-sizing: border-box;
-    width: 100%;
+.experience {
+    --logo-size: 3rem;
+    --entry-gap: clamp(2rem, 4vw, 3rem);
+    --marker-x: calc(var(--logo-size) / 2);
     position: relative;
+}
+
+.experience + .experience {
+    margin-top: var(--entry-gap);
+}
+
+/* Run behind the logo from the date marker to the next date, or end at the last logo. */
+.experience::before {
+    content: "";
+    position: absolute;
+    left: var(--marker-x);
+    top: 0.625rem;
+    bottom: calc(-1 * var(--entry-gap) - 0.625rem);
+    width: 1px;
+    background: var(--card-border);
+    pointer-events: none;
+}
+
+.experience:last-child::before {
+    height: 2rem;
+}
+
+.experience-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--logo-size) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: center;
+    margin-top: 1rem;
+    padding-right: 3.5rem;
+}
+
+.experience-logo {
+    grid-row: 1 / 3;
+    align-self: start;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    box-sizing: border-box;
+    padding: 0.45rem;
+    border-radius: 12px;
+    background: var(--warm-white);
+    box-shadow: 3px 3px 0 var(--card-shadow);
+    display: grid;
+    place-items: center;
+    color: var(--charcoal);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.experience:has(.experience-date.current) .experience-logo {
+    outline: 2px solid var(--accent);
+}
+
+.experience h3 {
+    font-size: clamp(1.125rem, 2vw, 1.625rem);
+    line-height: 1.2;
+}
+
+.experience button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    transition: color 180ms;
+}
+
+.experience button::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4rem;
+}
+
+.experience-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.experience-toggle span {
+    transition: transform 250ms;
+}
+
+.experience button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--accent);
+}
+
+.experience button[aria-expanded="true"] .experience-toggle span {
+    transform: rotate(45deg);
+}
+
+.experience-date {
+    position: relative;
+    padding-left: calc(var(--marker-x) + 2.25rem);
+    line-height: 1.25rem;
+    color: var(--page-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+.experience-date.current {
+    color: var(--accent);
+}
+
+.experience-date::before,
+.experience-date::after {
+    content: "";
+    position: absolute;
+    top: 0.625rem;
+}
+
+.experience-date::before {
+    left: calc(var(--marker-x) - 4px);
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--page-background);
+}
+
+.experience-date.current::before {
+    background: currentColor;
+}
+
+.experience-date::after {
+    left: calc(var(--marker-x) + 5px);
+    width: 20px;
+    height: 1px;
+    background: var(--card-border);
+}
+
+.experience-role,
+.experience-summary,
+.experience-details {
+    grid-column: 2 / -1;
+}
+
+.experience-role {
+    padding-top: 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--page-muted);
+}
+
+.experience-summary,
+.experience-details {
+    color: var(--page-muted);
+    max-width: 75ch;
+    line-height: 1.65;
+}
+
+.experience-summary {
+    padding-top: 0.65rem;
+}
+
+.experience-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms ease;
+}
+
+.experience-details[aria-hidden="false"] {
+    grid-template-rows: 1fr;
+}
+
+.experience-details > div {
     overflow: hidden;
 }
 
-.work-card-wrapper:nth-last-child(2) .work-card {
-    background: #ffe17d;
+.experience-details p:first-child {
+    padding-top: 1rem;
 }
 
-.work-card-wrapper:last-child .work-card {
-    background: #b8e5c4;
+.experience-details ul {
+    padding-left: 1.25rem;
 }
 
-.work-card--summary {
-    background: var(--warm-white);
-    min-height: unset;
-    padding-block: 1.5rem;
+.experience-details li + li {
+    margin-top: 0.5rem;
 }
 
-.work-card:has(.work-logo[alt="Infineon Technologies Logo"]) {
-    background: #d7e7fa;
+.experience-details li::marker,
+.experience-tools {
+    color: var(--accent);
 }
 
-.work-details {
-    flex: 1.1;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1.25rem;
-}
+@media (width < 768px) {
+    .experience {
+        --logo-size: 2.5rem;
+    }
 
-.work-logo {
-    width: 60px;
-    height: 60px;
-    border-radius: 12px;
-    object-fit: contain;
-    background: #fffdf6;
-    border: 1.5px solid #2f2f2f;
-    padding: 6px;
-    box-sizing: border-box;
-}
+    .experience-body {
+        column-gap: 1rem;
+        padding-right: 0;
+        overflow-wrap: anywhere;
+    }
 
-.work-info-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
+    .experience h3:has(button) {
+        padding-right: 3.25rem;
+    }
 
-.work-role {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #111;
-    margin: 0;
-}
-
-.work-company {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.7);
-    margin: 0;
-}
-
-.work-duration {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.5);
-    margin: 0;
-}
-
-.work-meta {
-    flex: 1.8;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-}
-
-.work-description {
-    font-size: 14px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.75);
-    line-height: 1.5;
-    margin: 0;
-}
-
-.work-highlights {
-    margin: 0;
-    padding-left: 1.15rem;
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.6);
-    line-height: 1.6;
-}
-
-.work-highlights li {
-    margin-bottom: 0.35rem;
-}
-
-.work-highlights li:last-child {
-    margin-bottom: 0;
-}
-
-.work-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-}
-
-.work-tag {
-    font-size: 11px;
-    font-weight: 800;
-    color: rgba(0, 0, 0, 0.55);
-    background: rgba(255, 253, 246, 0.72);
-    border: 1.5px solid #2f2f2f;
-    padding: 0.35rem 0.65rem;
-    border-radius: 12px;
-}
-
-@media (max-width: 820px) {
-    .work-card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1.5rem;
-        padding: 1.5rem;
+    .experience-role {
+        padding-top: 0.4rem;
     }
 }

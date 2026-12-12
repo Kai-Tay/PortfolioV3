@@ -1,37 +1,14 @@
 import "./Home.css";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
 import lanyardImgFront from "../../assets/lanyard-photo-front.jpg";
 import lanyardImgBack from "../../assets/lanyard-photo-back.jpg";
 import Lanyard from "../../components/lanyard/Lanyard.jsx";
 
 function Home() {
-  const infoRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      tl.fromTo(
-        ".home-title",
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1 },
-      ).fromTo(
-        ".home-subtitle, .home-cta",
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        "-=0.7",
-      );
-    }, infoRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section id="home" className="home-section">
       <div className="home-container">
-        <div className="home-info" ref={infoRef}>
+        <div className="home-info">
           <h1 className="home-title">Kai Sheng</h1>
           <p className="home-subtitle">
             Final Year Software engineering student at SMU

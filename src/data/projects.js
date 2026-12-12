@@ -7,7 +7,7 @@ export const PROJECTS = [
     id: 1,
     title: 'Dell Clinic',
     description:
-      'Cloud-native telemedicine platform designed to streamline patient consultations. Built using a microservices architecture with real-time queue tracking, AI-powered patient triage, automated notifications, and scalable AWS deployment for high availability.',
+      'A telemedicine platform that helps patients track their place in the queue and get updates before a consultation. Microservices on AWS handle AI triage and real-time notifications.',
     tags: [
       'React',
       'Flask',
@@ -30,7 +30,7 @@ export const PROJECTS = [
     id: 2,
     title: 'Trade Term Hub',
     description:
-      'AI-powered trade intelligence platform that helps users monitor tariff changes and retrieve trade information through natural language queries. Features real-time notifications, event-driven processing, semantic search, and a RAG system backed by vector embeddings.',
+      'Ask a question about tariffs in plain language and get alerts when rates change. The platform combines semantic search with event-driven notifications.',
     tags: [
       'Spring Boot',
       'Flask',
@@ -53,7 +53,7 @@ export const PROJECTS = [
     id: 3,
     title: 'SentinelNav',
     description:
-      'Secure pedestrian and transit routing app for safer night walking. It uses OpenStreetMap signals to tailor routes, offers a privacy-conscious SOS workflow with local emergency contacts, and provides continuous audio navigation alerts to keep users aware without looking at their screens.',
+      'A walking and transit app for getting home at night. It uses OpenStreetMap data to suggest routes, gives spoken directions and lets you send an SOS to local emergency contacts.',
     tags: [
       'Spring Boot',
       'React',

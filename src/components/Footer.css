@@ -94,23 +94,21 @@
 .footer-back-to-top {
     display: grid;
     place-items: center;
-    flex-shrink: 0;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    color: var(--page-muted);
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.footer-back-to-top:hover,
-.footer-back-to-top:focus-visible {
-    background-color: var(--page-hover);
+    flex-shrink: 0;
     color: var(--page-text);
 }
 
 .footer-back-to-top:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+}
+
+@media (width < 768px) {
+    .footer-back-to-top {
+        display: none;
+    }
 }
 
 @media screen and (max-width: 520px) {

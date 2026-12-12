@@ -68,13 +68,6 @@ h4 {
     text-transform: uppercase;
 }
 
-/*.section-title::before {
-    content: "## ";
-    font-family: "Google Sans", sans-serif;
-    font-weight: 400;
-    color: #999;
-}*/
-
 .section-subheader {
     font-family: "RocketRaccoon", sans-serif;
     font-size: clamp(2.7rem, 4.75vw, 5rem);
@@ -85,6 +78,81 @@ h4 {
     text-wrap: balance;
     margin: 0 0 2.5rem 0;
     text-align: left;
+}
+
+.portfolio-section {
+    --accent: #89b4fa; /* Catppuccin Mocha blue */
+    width: 100%;
+    max-width: calc(1120px + 2.5rem);
+    margin-inline: auto;
+    padding: var(--content-section-padding);
+    box-sizing: border-box;
+    font-family: "Google Sans", system-ui, sans-serif;
+    font-weight: 500;
+}
+
+.portfolio-section .entry-heading {
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.portfolio-section .tech-stack {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.portfolio-section .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+}
+
+.portfolio-section .section-title span {
+    color: var(--accent);
+}
+
+.portfolio-section .section-title::after {
+    content: "";
+    flex: 1;
+    margin-left: 0.6rem;
+    border-top: 1px solid var(--page-rule);
+}
+
+.portfolio-section .section-subheader {
+    margin-bottom: clamp(2rem, 4vw, 3.75rem);
+}
+
+.portfolio-section :where(p:not(.section-title), h3) {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.portfolio-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.portfolio-section :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-section *,
+    .portfolio-section *::after {
+        transition: none !important;
+    }
 }
 
 button {
@@ -116,7 +184,24 @@ button:focus-visible {
     font-size: 0.75rem;
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    transition: background-color 0.2s ease, translate 0.2s ease, scale 0.2s ease;
+}
+
+.pill-link.icon-only {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pill-link:not(:disabled):is(:hover, :focus-visible) {
+        translate: 0 -2px;
+        scale: 1.03;
+    }
 }
 
 .pill-link:hover,
@@ -124,10 +209,6 @@ button:focus-visible {
     background-color: var(--page-hover);
 }
 
-/* Card Animation Wrappers */
-.about-card-wrapper,
-.work-card-wrapper,
-.project-card-wrapper,
 .contact-card-wrapper {
     width: 100%;
     display: flex;

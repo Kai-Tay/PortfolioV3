@@ -1,104 +1,84 @@
-.about-section {
-    width: 100%;
-    padding: var(--content-section-padding);
-    box-sizing: border-box;
-}
-
-.about-container {
-    max-width: 1120px;
-    margin: 0 auto;
-}
-
 .about-content {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 1.5rem;
-    margin-top: 1rem;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    background: var(--page-background);
+    box-shadow: 5px 5px 0 var(--card-shadow);
+    transition: transform 260ms ease-out, box-shadow 260ms ease-out;
 }
 
-.about-card {
-    border: 2px solid var(--card-shadow);
-    border-radius: 22px;
-    background: #fffce1;
-    padding: 2.25rem 2.5rem;
-    color: #000000;
-    box-sizing: border-box;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+@media (prefers-reduced-motion: no-preference) {
+    .about-content:has(:focus-visible) {
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 8px 9px 0 var(--card-shadow);
+    }
 }
 
-.about-card-wrapper:nth-child(2) .about-card {
-    background: #b9e6f8;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .about-content:hover {
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 8px 9px 0 var(--card-shadow);
+    }
 }
 
-.about-bio h3,
-.about-skills h3 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #111;
-    margin: 0 0 0.75rem 0;
+.about-bio h3 {
+    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+    line-height: 1.2;
 }
 
 .about-bio p {
-    font-size: 14px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.65);
-    line-height: 1.6;
+    margin-top: 1rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+    line-height: 1.55;
+}
+
+.about-bio em {
+    color: var(--accent);
+    font-style: normal;
+}
+
+/* Keep natural word wrapping while SplitText reveals individual letters. */
+.about-bio p span {
+    display: inline !important;
+}
+
+.about-bio .typing-cursor {
+    box-shadow: 2px 0 0 var(--accent);
+}
+
+.about-bio p + p {
+    color: var(--page-muted);
+}
+
+.about-skills {
     margin: 0;
 }
 
-.skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+.about-skills div + div {
+    margin-top: 1.25rem;
 }
 
-.skill-badge {
-    font-size: 11px;
-    font-weight: 800;
-    color: rgba(0, 0, 0, 0.55);
-    background: rgba(255, 253, 246, 0.72);
-    border: 1.5px solid #2f2f2f;
-    padding: 0.35rem 0.65rem;
-    border-radius: 12px;
-}
-
-.about-links {
-    margin-top: 1.5rem;
-    display: flex;
-}
-
-.about-github-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1rem;
-    border-radius: 12px;
+.about-skills dt {
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: 12px;
-    text-decoration: none;
-    background: rgba(0, 0, 0, 0.85);
-    color: #ffffff;
-    border: 0;
-    box-sizing: border-box;
-    cursor: pointer;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
 }
 
-.github-icon {
-    width: 18px;
-    height: 18px;
-    display: block;
+.about-skills dd {
+    margin: 0.35rem 0 0;
 }
 
-@media (max-width: 820px) {
+@media (width < 768px) {
     .about-content {
         grid-template-columns: 1fr;
-        gap: 1.25rem;
     }
 
-    .about-card {
-        padding: 1.5rem;
+    .about-bio .portfolio-links {
+        column-gap: 1rem;
     }
 }

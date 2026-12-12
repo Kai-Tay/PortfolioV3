@@ -50,13 +50,6 @@
 
 .home-cta {
     margin-top: 1.125rem;
-    transition: background-color 0.2s ease, translate 0.2s ease, scale 0.2s ease;
-}
-
-.home-cta:hover,
-.home-cta:focus-visible {
-    translate: 0 -2px;
-    scale: 1.03;
 }
 
 .lanyard {
