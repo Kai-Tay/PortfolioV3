@@ -10,7 +10,15 @@
         url("./RocketRaccoon.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
-    font-display: swap; /* Better performance */
+    font-display: swap;
+}
+
+/* Preload the Latin headings while retaining the full font for other scripts. */
+@font-face {
+    font-family: "RocketRaccoon";
+    src: url("./RocketRaccoon-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+2000-206F;
+    font-display: block;
 }
 
 @font-face {

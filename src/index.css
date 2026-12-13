@@ -167,7 +167,16 @@ button {
     transition: border-color 0.25s;
 }
 
-button:focus,
+@media (any-pointer: coarse) {
+    a, button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :is(a, button):focus:not(:focus-visible) {
+        outline: none;
+    }
+}
+
 button:focus-visible {
     outline: 4px auto -webkit-focus-ring-color;
 }

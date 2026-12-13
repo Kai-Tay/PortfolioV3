@@ -66,7 +66,7 @@
   transition: transform 0.26s cubic-bezier(0.22, 0.65, 0.32, 1);
 }
 
-.nav-toggle.pill-link,
+.nav-toggle,
 .nav-label {
   display: none;
 }
@@ -127,6 +127,7 @@
   .nav-container {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--nav-row-height) auto;
   }
 
   .logo {
@@ -137,8 +138,15 @@
     font-size: 21px;
   }
 
-  .nav-toggle.pill-link {
-    display: inline-flex;
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    color: var(--page-text);
+    background: transparent;
     margin-inline-end: 0.25rem;
   }
 

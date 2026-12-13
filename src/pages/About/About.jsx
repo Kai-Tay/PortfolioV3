@@ -53,8 +53,8 @@ export default function About() {
         <div className="about-bio" ref={bio}>
           <h3>Hey, I’m Kai Sheng.</h3>
           <p>
-            I build <em>full‑stack applications</em> and explore <em>AI</em> and
-            <em> cloud infrastructure</em>.
+            I build <em>full‑stack applications</em> and explore <em>AI</em> and{" "}
+            <em>cloud infrastructure</em>.
           </p>
           <p>
             Outside of code, you’ll find me chasing mountains with a camera.

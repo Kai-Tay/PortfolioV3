@@ -41,12 +41,13 @@
 }
 
 /* Keep natural word wrapping while SplitText reveals individual letters. */
+.about-bio p em,
 .about-bio p span {
     display: inline !important;
 }
 
 .about-bio .typing-cursor {
-    box-shadow: 2px 0 0 var(--accent);
+    box-shadow: 2px 0 0 #fff;
 }
 
 .about-bio p + p {

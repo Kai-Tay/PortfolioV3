@@ -95,7 +95,7 @@ function Navbar() {
         </Link>
         <button
           type="button"
-          className="nav-toggle pill-link icon-only"
+          className="nav-toggle"
           ref={toggleRef}
           aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isMenuOpen}
