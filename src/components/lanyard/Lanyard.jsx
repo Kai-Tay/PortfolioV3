@@ -39,6 +39,7 @@ const FRONT_UV_RECT = { x: 0, y: 0, w: 0.5, h: 0.755 };
 const BACK_UV_RECT = { x: 0.5, y: 0, w: 0.5, h: 0.757 };
 
 export default function Lanyard({
+  paused = false,
   position = [0, 0, 30],
   gravity = [0, -40, 0],
   fov = 20,
@@ -88,6 +89,7 @@ export default function Lanyard({
         <ambientLight intensity={Math.PI} />
         <Physics
           key={isMobile}
+          paused={paused}
           gravity={gravity}
           timeStep={isMobile ? 1 / 30 : 1 / 60}
         >

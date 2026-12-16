@@ -24,13 +24,8 @@
     }
 }
 
-.about-bio h3 {
-    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
-    line-height: 1.2;
-}
-
 .about-bio p {
-    margin-top: 1rem;
+    margin-top: 0;
     font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
     line-height: 1.55;
 }
@@ -51,6 +46,7 @@
 }
 
 .about-bio p + p {
+    margin-top: 1rem;
     color: var(--page-muted);
 }
 

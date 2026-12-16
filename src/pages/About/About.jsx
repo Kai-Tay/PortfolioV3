@@ -51,7 +51,6 @@ export default function About() {
     <PortfolioSection id="about" number="01" label="About me" title="Who I am, minus the existential crisis.">
       <div className="about-content">
         <div className="about-bio" ref={bio}>
-          <h3>Hey, I’m Kai Sheng.</h3>
           <p>
             I build <em>full‑stack applications</em> and explore <em>AI</em> and{" "}
             <em>cloud infrastructure</em>.
